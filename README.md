@@ -4,6 +4,8 @@
 
 # eoqual-resampling
 
+📖 **Documentation en ligne : <https://eoqual.github.io/eoqual-resampling/>** — documents techniques, notes de version et référence de l'API.
+
 Réduction de résolution d'images pensée pour l'observation de la Terre :
 à partir d'une image haute résolution, produire une image plus basse
 résolution « idéale », sans repliement, sans décalage géométrique et sans
