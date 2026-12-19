@@ -2,6 +2,10 @@
 
 ## Non publié
 
+- eoqual-core épinglé sur v0.6.0 (modules rangés en sous-paquets) :
+  import `eoqual.core.fourier.transform`. Les FTM de `mtf`
+  (`gaussian_mtf`, `pixel_mtf`, `diffraction_mtf`) délèguent leurs
+  formules à `eoqual.core.optics.mtf` ; même interface, mêmes valeurs.
 - Référence technique découpée en documents spécialisés dans
   `docs/technique/` (principe, méthodes, diagnostic et cas réel,
   conception) ; les chapitres gardent leur numéro.

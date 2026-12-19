@@ -8,15 +8,20 @@ d'entrée (``source``). Le Nyquist de chaque grille vaut 0,5.
 
 >>> from eoqual.resampling.mtf import gaussian_mtf, pixel_mtf, product
 >>> target = product(gaussian_mtf(0.3), pixel_mtf())   # optique + détecteur
+
+Les formules viennent de :mod:`eoqual.core.optics.mtf` (fonctions de la
+fréquence) ; ce module les met sous la forme ``mtf(fy, fx)`` attendue par
+``mtf_target``.
 """
 
 from __future__ import annotations
 
-import math
 from typing import Callable
 
 import numpy as np
 from numpy.typing import NDArray
+
+from eoqual.core.optics import mtf as core_mtf
 
 __all__ = ["MTF", "gaussian_mtf", "pixel_mtf", "diffraction_mtf", "product"]
 
@@ -31,10 +36,10 @@ def gaussian_mtf(value_at_nyquist: float) -> MTF:
     """
     if not 0 < value_at_nyquist <= 1:
         raise ValueError("value_at_nyquist doit être dans ]0, 1]")
-    a = -math.log(value_at_nyquist) / 0.25
+    sigma = core_mtf.gaussian_sigma_for_mtf(value_at_nyquist, 0.5)
 
     def mtf(fy, fx):
-        return np.exp(-a * (np.asarray(fy) ** 2 + np.asarray(fx) ** 2))
+        return core_mtf.gaussian_mtf(np.hypot(fy, fx), sigma)
 
     return mtf
 
@@ -49,7 +54,7 @@ def pixel_mtf(fill_factor: float = 1.0) -> MTF:
         raise ValueError("fill_factor doit être dans ]0, 1]")
 
     def mtf(fy, fx):
-        return np.abs(np.sinc(fill_factor * np.asarray(fy)) * np.sinc(fill_factor * np.asarray(fx)))
+        return core_mtf.pixel_mtf(fy, fill_factor) * core_mtf.pixel_mtf(fx, fill_factor)
 
     return mtf
 
@@ -64,8 +69,7 @@ def diffraction_mtf(cutoff: float) -> MTF:
         raise ValueError("cutoff doit être > 0")
 
     def mtf(fy, fx):
-        nu = np.clip(np.hypot(fy, fx) / cutoff, 0.0, 1.0)
-        return (2.0 / np.pi) * (np.arccos(nu) - nu * np.sqrt(1.0 - nu * nu))
+        return core_mtf.diffraction_mtf(np.hypot(fy, fx), cutoff)
 
     return mtf
 

@@ -45,7 +45,7 @@ from pathlib import Path
 
 import numpy as np
 
-from eoqual.core.fourier import perdecomp
+from eoqual.core.fourier.transform import perdecomp
 from eoqual.resampling import METHODS_CONFIGS, resample, transfer_function
 from eoqual.resampling.methods import build_response
 from eoqual.resampling.mtf import gaussian_mtf, pixel_mtf, product

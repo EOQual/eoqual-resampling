@@ -11,7 +11,7 @@
 - **Pixels invalides** (NaN, masque de validité) : normalisation des
   poids sur les seuls pixels valides (méthodes séparables).
 - **Grandes images** : traitement par tuiles avec recouvrement du support
-  (`eoqual.core.tiling`), lecture et écriture par blocs.
+  (`eoqual.core.image.tiling`), lecture et écriture par blocs.
 - **Splines aux moindres carrés** (Unser, Aldroubi & Eden, 1995) :
   réduction optimale au sens L2 dans l'espace des splines.
 - **Noyau BCO** d'Orfeo ToolBox et autres noyaux des chaînes de production,

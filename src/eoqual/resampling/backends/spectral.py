@@ -4,7 +4,7 @@ choisie, puis évaluation **exacte** de l'image filtrée aux positions
 cibles.
 
 1. L'image est décomposée en ``u = p + s`` (composante périodique +
-   composante lisse, Moisan 2011, ``eoqual.core.fourier.perdecomp``) :
+   composante lisse, Moisan 2011, ``eoqual.core.fourier.transform.perdecomp``) :
    la composante périodique ne porte plus le saut de bord qui donnerait la
    « croix » spectrale et des oscillations sur les bords de l'image.
 2. Le spectre de ``p`` est multiplié par la réponse ``G(fy, fx)``
@@ -39,7 +39,7 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy import sparse
 
-from eoqual.core.fourier import perdecomp
+from eoqual.core.fourier.transform import perdecomp
 
 from ..geometry import target_positions
 from ..kernels import lanczos_kernel

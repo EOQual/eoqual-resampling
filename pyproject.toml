@@ -22,7 +22,7 @@ exclude = [
 python = ">=3.10,<4.0"
 # Décomposition périodique + lisse (méthodes spectrales), épinglée sur une
 # version : voir les règles de stabilité d'eoqual-core.
-eoqual-core = {git = "https://github.com/EOQual/eoqual-core.git", tag = "v0.4.0"}
+eoqual-core = {git = "https://github.com/EOQual/eoqual-core.git", tag = "v0.6.0"}
 # Figure des fonctions de transfert (plot_curves).
 eoqual-viz = {git = "https://github.com/EOQual/eoqual-viz.git", tag = "v0.2.0"}
 numpy = "*"

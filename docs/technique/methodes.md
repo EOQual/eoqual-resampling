@@ -119,7 +119,7 @@ encore le repliement par deux (support 18 pixels cibles).
 quelconque, puis échantillonnent exactement.
 
 1. **Décomposition périodique + lisse** (Moisan, 2011 ;
-   `eoqual.core.fourier.perdecomp`) : `u = p + s`, où `p` est périodique
+   `eoqual.core.fourier.transform.perdecomp`) : `u = p + s`, où `p` est périodique
    (pas de saut de bord, donc ni « croix » spectrale ni oscillations de
    bord) et `s` est lisse, de moyenne nulle.
 2. **Filtrage de `p`** : le spectre de `p` est multiplié par `G`.
