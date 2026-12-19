@@ -1,6 +1,6 @@
 # Change Log
 
-## Non publié
+## 0.2.0 (2026-12-19)
 
 - eoqual-core épinglé sur v0.6.0 (modules rangés en sous-paquets) :
   import `eoqual.core.fourier.transform`. Les FTM de `mtf`
