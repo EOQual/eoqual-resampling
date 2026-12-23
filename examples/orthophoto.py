@@ -5,6 +5,7 @@ Cas réel : orthophotographie à 5 cm réduite à 20 cm (facteur 4).
 
     python examples/orthophoto.py capitole_10240.tif              # tableau + figures
     python examples/orthophoto.py capitole_10240.tif --save sorties/   # + images 20 cm (GeoTIFF)
+    python examples/orthophoto.py capitole_10240                  # nom du catalogue d'eoqual-images
 
 Données : extrait de 10240 × 10240 pixels (512 m × 512 m, place du
 Capitole) de l'**Orthophotoplan 2024 de Toulouse Métropole**, publié sous
@@ -12,6 +13,11 @@ Licence Ouverte v2.0 (Etalab) :
 https://data.toulouse-metropole.fr/explore/dataset/orthophotoplan-2024/
 Emprise de l'extrait (EPSG:3943, RGF93 / CC43) :
 ``gdal_translate -projwin 1574165 2268568.5 1574677 2268056.5 <orthophotoplan> capitole_10240.tif``.
+
+L'image se donne par son chemin, ou par son nom dans le catalogue
+d'eoqual-images (``examples/_images.py``, variable ``EOQUAL_IMAGES``) ;
+la mention d'attribution des figures est alors celle du catalogue. Les
+extraits illustrés sont placés pour ``capitole_10240``.
 
 Indicateurs, calculés sur la luminance pour chaque méthode :
 
@@ -35,11 +41,13 @@ Figures (``docs/technique/figures/orthophoto_*.png``) : aperçu, spectre de la s
 extraits « toits » et « parking » à 20 cm pour huit méthodes.
 
 Dépendances de l'exemple (non requises par le paquet) : tifffile,
-matplotlib, scikit-image ; rasterio pour ``--save``. Mémoire : ≈ 8 Go
+matplotlib, scikit-image ; rasterio pour ``--save`` ; eoqual-images pour
+un nom du catalogue (groupe ``examples`` de ``pyproject.toml``). Mémoire : ≈ 8 Go
 pour les méthodes spectrales (traitement global, ≈ 20 s par bande).
 """
 
 import argparse
+import sys
 import time
 from pathlib import Path
 
@@ -49,6 +57,9 @@ from eoqual.core.fourier.transform import perdecomp
 from eoqual.resampling import METHODS_CONFIGS, resample, transfer_function
 from eoqual.resampling.methods import build_response
 from eoqual.resampling.mtf import gaussian_mtf, pixel_mtf, product
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _images  # noqa: E402  (fichier ou image du catalogue d'eoqual-images)
 
 RESOURCES = Path(__file__).resolve().parents[1] / "docs" / "technique" / "figures"
 K = 4                                   # 5 cm → 20 cm
@@ -72,13 +83,12 @@ def luminance(rgb):
     return rgb @ np.array([0.299, 0.587, 0.114])
 
 
-def lire(chemin):
-    import tifffile
-
-    img = tifffile.imread(chemin)
+def lire(source):
+    """Bandes RGB 8 bits d'un fichier ou d'une image du catalogue d'eoqual-images."""
+    img = _images.read_rgb8(source)
     if img.ndim != 3 or img.shape[2] < 3:
         raise ValueError("image RGB attendue")
-    return img[..., :3]
+    return img
 
 
 def reponse_2d(methode, params, fy, fx):
@@ -253,7 +263,7 @@ def enregistrer(source, sorties, dossier):
     from rasterio.transform import Affine
 
     dossier.mkdir(parents=True, exist_ok=True)
-    with rasterio.open(source) as src:
+    with rasterio.open(_images.location(source)) as src:
         profil = src.profile
         t = src.transform
     for libelle, out in sorties.items():
@@ -269,11 +279,13 @@ def enregistrer(source, sorties, dossier):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("image", type=Path, help="orthophotographie RGB à 5 cm (GeoTIFF)")
+    parser.add_argument("image", help="orthophotographie RGB à 5 cm (GeoTIFF), ou nom du catalogue d'eoqual-images")
     parser.add_argument("--figures", type=Path, default=RESOURCES, help="dossier des figures PNG")
     parser.add_argument("--save", type=Path, default=None, help="dossier où écrire les images à 20 cm")
     args = parser.parse_args()
 
+    global ATTRIBUTION
+    ATTRIBUTION = _images.attribution(args.image, ATTRIBUTION)
     img = lire(args.image)
     sorties, lignes = evaluer(img)
     print(tableau_markdown(lignes))

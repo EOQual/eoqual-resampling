@@ -24,8 +24,10 @@ pixels cibles : son spectre vaut `σ² |G|²` replié. eoqual-measure
 
 ## 8. Cas réel : orthophotographie de 5 cm à 20 cm
 
-Exemple reproductible : `python examples/orthophoto.py capitole_10240.tif`
-(tableau ci-dessous et figures de `resources/`).
+Exemple reproductible : `python examples/orthophoto.py capitole_10240.tif`,
+ou `python examples/orthophoto.py capitole_10240` avec le catalogue
+d'[eoqual-images](https://github.com/EOQual/eoqual-images) (variable
+`EOQUAL_IMAGES`) ; tableau ci-dessous et figures de `resources/`.
 
 **Données.** Extrait de 10240 × 10240 pixels (512 m × 512 m, place du
 Capitole) de l'*Orthophotoplan 2024* de Toulouse Métropole, image RGB 8

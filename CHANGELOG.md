@@ -1,5 +1,13 @@
 # Change Log
 
+## Non publié
+
+- `examples/orthophoto.py` accepte le nom d'une image du catalogue
+  d'eoqual-images (`capitole_10240`…) à la place d'un chemin
+  (`examples/_images.py`, groupe de dépendances optionnel `examples`).
+- eoqual-core épinglé sur v0.9.0. Aucun changement de code ni de
+  comportement.
+
 ## 0.2.1 (2026-12-19)
 
 - eoqual-core épinglé sur v0.7.0, pour rester installable avec les
