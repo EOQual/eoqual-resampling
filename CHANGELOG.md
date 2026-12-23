@@ -1,6 +1,6 @@
 # Change Log
 
-## Non publié
+## 0.3.0 (2026-12-23)
 
 - `examples/orthophoto.py` accepte le nom d'une image du catalogue
   d'eoqual-images (`capitole_10240`…) à la place d'un chemin

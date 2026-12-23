@@ -12,7 +12,7 @@ déformation géométrique, pensée pour l'observation de la Terre.
 Voir ``README.md`` et ``docs/technique/index.md``.
 """
 
-__version__ = "0.2.1"
+__version__ = "0.3.0"
 __title__ = "eoqual.resampling"
 __description__ = "Image downsampling methods for Earth observation"
 __url__ = "https://github.com/EOQual/eoqual-resampling"
